@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex flex-col items-center p-6">
+    <div class="w-full max-w-3xl bg-white shadow-md rounded-lg p-6">
+      <h1 class="text-3xl font-bold mb-6 text-center text-blue-800">
+        Contact Book
+      </h1>
+
+      <!-- Search Form -->
+      <form method="GET" class="mb-6 flex gap-2">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search contacts..."
+          value="{{ q }}"
+          class="flex-grow border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <button
+          type="submit"
+          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+        >
+          Search
+        </button>
+      </form>
+
+      {% if q %}
+      <p class="mb-4 text-gray-700">
+        Showing results for "<span class="font-semibold">{{ q }}</span>"
+      </p>
+      {% endif %}
+
+      <!-- Add Contact Form -->
+      <form
+        method="POST"
+        class="mb-8 grid grid-cols-1 md:grid-cols-4 gap-4 items-center"
+      >
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          required
+          class="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <input
+          type="text"
+          name="phone"
+          placeholder="Phone"
+          class="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          class="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <button
+          type="submit"
+          class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition"
+        >
+          Add Contact
+        </button>
+      </form>
+
+      <h2 class="text-2xl font-semibold mb-4 border-b border-gray-200 pb-2">
+        Contacts List
+      </h2>
+
+      <ul>
+        {% for contact in contacts %}
+        <li
+          class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-gray-200 py-3"
+        >
+          <div class="mb-2 md:mb-0">
+            <span class="font-bold text-lg text-blue-700"
+              >{{ contact['name'] }}</span
+            >
+            {% if contact['phone'] %}
+            <span class="text-gray-600">| {{ contact['phone'] }}</span>{% endif
+            %} {% if contact['email'] %}
+            <span class="text-gray-600">| {{ contact['email'] }}</span>{% endif
+            %}
+          </div>
+          <div class="flex gap-3">
+            <a
+              href="{{ url_for('edit', id=contact['id']) }}"
+              class="text-blue-600 hover:underline font-medium"
+              >Edit</a
+            >
+            <form
+              action="{{ url_for('delete', id=contact['id']) }}"
+              method="post"
+              onsubmit="return confirm('Delete this contact?');"
+            >
+              <button
+                type="submit"
+                class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition"
+              >
+                Delete
+              </button>
+            </form>
+          </div>
+        </li>
+        {% else %}
+        <li class="text-gray-500 italic">No contacts yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
